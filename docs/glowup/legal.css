@@ -1,0 +1,36 @@
+/* GlowUp yasal sayfaları (voxenai.com.tr/glowup/). Yazı tipleri Voxen'in docs/assets/fonts'undan. */
+@font-face { font-family: 'Chivo'; src: url('../assets/fonts/archivo-black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Plex Sans'; src: url('../assets/fonts/plex-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex Sans'; src: url('../assets/fonts/plex-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plex Sans'; src: url('../assets/fonts/plex-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plex Mono'; src: url('../assets/fonts/plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  --bg: #07070a; --surface: #111117; --line: #262631;
+  --ink: #f5f2ec; --ink-dim: #9d9aa7; --accent: #e9c987; --accent-dim: #7a6a45; --mesh: #7fe3d6;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; font-family: 'Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7;
+  color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-dim); }
+a:hover { border-color: var(--accent); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 44px 22px 90px; }
+.brand { font-family: 'Chivo', sans-serif; font-size: 1.25rem; letter-spacing: -0.01em; border-bottom: none;
+  background: linear-gradient(120deg, #e9c987, #f29a76); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 8px; font-size: 0.86rem; }
+nav a { color: var(--ink-dim); border-bottom: none; }
+nav a[aria-current="page"] { color: var(--accent); }
+h1 { font-family: 'Chivo', sans-serif; font-weight: 900; font-size: 2rem; line-height: 1.15; margin: 26px 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.1rem; margin: 36px 0 10px; font-weight: 700; }
+h3 { font-size: 1rem; margin: 22px 0 6px; font-weight: 600; }
+.eyebrow { font-family: 'Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.meta { color: var(--ink-dim); font-size: 0.86rem; margin-bottom: 28px; font-family: 'Plex Mono', monospace; }
+.note { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--mesh); padding: 14px 16px; border-radius: 6px; margin: 18px 0; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--ink-dim); font-weight: 600; font-size: 0.82rem; }
+.table-scroll { overflow-x: auto; }
+footer { margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--ink-dim); font-family: 'Plex Mono', monospace; }
