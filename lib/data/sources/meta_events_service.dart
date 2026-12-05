@@ -40,10 +40,9 @@ class MetaEventsService {
     }
   }
 
-  /// KULLANILMIYOR (2026-12-05): Meta uygulama ayarlarında "Log in-app events
-  /// automatically" açık; SDK App Store satın alma/deneme/aboneliklerini
-  /// kendisi kaydediyor. Elle çağırmak Alışveriş olayını çift sayar (iki
-  /// purchaseStream dinleyicisi + restore ile üçe çıkıyordu).
+  /// Satın almalar elle, tek yerden gönderilir (billing_service / dating_purchase_service,
+  /// yalnız kullanıcının başlattığı satın almada). Meta SDK'nın otomatik kaydı StoreKit 2'de
+  /// olay üretmediği için Meta uygulama ayarlarında "Log in-app events automatically" KAPALI.
   /// Satın alma sunucu tarafında DOĞRULANDIKTAN sonra çağrılmalı.
   /// [valueUsd]: ürünün USD karşılığı (ROAS hesaplaması için Meta bunu bekler).
   Future<void> logPurchase({

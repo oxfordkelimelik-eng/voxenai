@@ -4,6 +4,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:logger/logger.dart';
 import '../../core/constants/dating_constants.dart';
+import 'meta_events_service.dart';
 
 /// Dating paketleri (tek seferlik, tüketilebilir) için Google Play / App
 /// Store satın alma servisi.
@@ -89,7 +90,11 @@ class DatingPurchaseService {
   ProductDetails? productFor(String id) =>
       products.where((p) => p.id == id).firstOrNull;
 
+  /// Kullanıcının bu oturumda başlattığı satın alma (Meta'ya yalnız bu gider).
+  String? _pendingId;
+
   Future<void> buy(ProductDetails product) async {
+    _pendingId = product.id;
     final param = PurchaseParam(productDetails: product);
     await _iap.buyConsumable(purchaseParam: param);
   }
@@ -165,6 +170,7 @@ class DatingPurchaseService {
         if (_verifying.contains(key)) continue;
 
         bool verified;
+        var fresh = false;
         if (_results.containsKey(key)) {
           // Daha önce doğrulanmış. Sunucuya TEKRAR gitme (verifyPurchase
           // idempotent, ikinci kez kredi vermez) ama bekleyen tarafı MUTLAKA
@@ -182,11 +188,20 @@ class DatingPurchaseService {
             _verifying.remove(key);
           }
           _results[key] = verified;
+          fresh = true;
         }
 
         if (verified) {
           onPurchaseVerified?.call(p);
           _logger.i('Satın alma doğrulandı: ${p.productID}');
+          // Meta'ya yalnız bu oturumda başlatılan, ilk kez doğrulanan satın alma gider.
+          if (fresh && p.status == PurchaseStatus.purchased && p.productID == _pendingId) {
+            _pendingId = null;
+            final product = productFor(p.productID);
+            if (product != null) {
+              unawaited(MetaEventsService.instance.logPurchaseFromProduct(product));
+            }
+          }
         } else {
           onPurchaseError?.call(p);
           _logger.e('Satın alma doğrulanamadı: ${p.productID}');
