@@ -73,6 +73,7 @@ dependencies:
   sign_in_with_apple: ^7.0.1
   cloud_functions: ^6.3.3
   in_app_purchase: ^3.3.0
+  in_app_purchase_storekit: ^0.4.8
 
   # Meta (Facebook) Ads — satış/ROAS ölçümü için App Events
   facebook_app_events: ^0.19.3

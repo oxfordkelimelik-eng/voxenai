@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 import 'package:logger/logger.dart';
 import 'meta_events_service.dart';
 
@@ -54,7 +57,18 @@ class BillingService {
   Future<void> buy(ProductDetails product) async {
     _pendingId = product.id;
     final param = PurchaseParam(productDetails: product);
-    await _iap.buyNonConsumable(purchaseParam: param);
+    try {
+      await _iap.buyNonConsumable(purchaseParam: param);
+    } on PlatformException catch (e) {
+      // StoreKit 2: aynı aboneliğin bitirilmemiş işlemi varsa eklenti yeni satın almayı
+      // reddeder ("satın alma başlatılamadı"). Abonelik hakkı mağazada zaten var: kapat, yeniden dene.
+      if (defaultTargetPlatform != TargetPlatform.iOS || e.code != 'storekit_duplicate_product_object') rethrow;
+      final list = await SK2Transaction.unfinishedTransactions();
+      for (final t in list.where((t) => t.productId == product.id)) {
+        await SK2Transaction.finish(int.parse(t.id)).timeout(const Duration(seconds: 10), onTimeout: () {});
+      }
+      await _iap.buyNonConsumable(purchaseParam: param);
+    }
   }
 
   /// Önceki satın alımları geri yükle (yeni cihaz / yeniden kurulum).
@@ -82,7 +96,7 @@ class BillingService {
       }
 
       if (p.pendingCompletePurchase) {
-        await _iap.completePurchase(p);
+        await _iap.completePurchase(p).timeout(const Duration(seconds: 10), onTimeout: () {});
       }
     }
   }

@@ -213,22 +213,22 @@ class DatingPurchaseService {
         // yeniden teslim edilir. Doğrulanmayanlar bilinçli olarak KAPATILMAZ
         // ki geçici bir sunucu hatasından sonra yeniden denenebilsin.
         if (verified && p.pendingCompletePurchase) {
-          await _iap.completePurchase(p);
+          await _iap.completePurchase(p).timeout(const Duration(seconds: 10), onTimeout: () {});
         } else if (!verified && _finalRejects.contains(key) && p.pendingCompletePurchase) {
           // Kalıcı ret: kapat ki her açılışta yeniden teslim edilip aynı hatayı vermesin.
           _logger.w('Kalıcı ret — işlem kapatılıyor: ${p.productID}');
-          await _iap.completePurchase(p);
+          await _iap.completePurchase(p).timeout(const Duration(seconds: 10), onTimeout: () {});
         }
       } else if (p.status == PurchaseStatus.error) {
         onPurchaseError?.call(p);
         _logger.e('Satın alma hatası: ${p.error}');
         if (p.pendingCompletePurchase) {
-          await _iap.completePurchase(p);
+          await _iap.completePurchase(p).timeout(const Duration(seconds: 10), onTimeout: () {});
         }
       } else if (p.status == PurchaseStatus.canceled) {
         onPurchaseError?.call(p);
         if (p.pendingCompletePurchase) {
-          await _iap.completePurchase(p);
+          await _iap.completePurchase(p).timeout(const Duration(seconds: 10), onTimeout: () {});
         }
       }
     }
